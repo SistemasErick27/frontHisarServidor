@@ -22,8 +22,10 @@ const ListarIndex =()=> {
     const classes = useStyles();
 
     const [persons, setPersons] = useState([]);
-    const [dato, setDato] = useState("");
-    const [resul, setResul] = useState([]);
+    const [dato, setDato] = useState('');
+    const [paciente, setPaciente] = useState([])
+    const [tipoexamen, setTipoexamen]= useState([])
+    //const [resul, setResul] = useState([]);
     //const [tiempo, setTiempo] = useState(true);
 
     useEffect(()=>{
@@ -42,7 +44,7 @@ const ListarIndex =()=> {
         )
         .then(
           (res)=>{
-            console.log(res.data)
+            //console.log(res.data)
             //const persons = res.data;
             setPersons(res.data);
             toast('se encontro pacientes')
@@ -63,6 +65,7 @@ const ListarIndex =()=> {
     },[
       //tiempo
     ])
+
     
     //useEffect(()=>{
       //axios.post('api/token/',{
@@ -105,12 +108,55 @@ const ListarIndex =()=> {
     //}
 
     //setTimeout(notificaciones,4000)
-    
+
+    let dat
     const filtro= (e)=>{
-        setDato(e.target.value)      
-        setResul(persons.filter(e => {return(e.nombres.indexOf(dato)>-1)}))
+      dat = e.target.files    
+      //console.log(e.target.files+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"+dat[0])
+        //setResul(persons.filter(e => {return(e.nombres.indexOf(dato)>-1)}))
         
     }
+
+    const enviar= async ()=>{
+      let examendatos = new FormData();
+      examendatos.append('archivo_exam', dat[0]);
+      examendatos.append('paciente', paciente);
+      examendatos.append('estado_lectura', '0');
+      examendatos.append('tipo_exam', tipoexamen);
+
+      await axios.post('api/token/',{
+        "username":'Fulcrum',
+        "password":'123456'
+      })
+      .then(
+      (response)=>{
+        const auth="Bearer "+response.data.access
+        //console.log(auth)
+        axios.post('examen/',
+        examendatos,
+        {
+          headers:{Authorization : auth, 'Content-Type': 'multipart/form-data'}
+        }
+        )
+        .then(
+          (res)=>{
+            toast("datos ingresados exitosamente")
+          }
+        )
+        .catch(
+          (res)=>{
+            console.log('Error1:', res)
+          }
+        )
+      }
+      )
+      .catch(
+        (response)=>{
+          response===404 ? console.log('lo sientimos no tenemos servicios') :console.log('Error2:' ,response)
+        })
+    
+    }
+    
     
     const listaTipoExamen = [
       { title: 'microbiologia', cod: 1 },
@@ -125,7 +171,8 @@ const ListarIndex =()=> {
         <Autocomplete
           id="paciente"
           options={persons}
-          getOptionLabel={(option) =>option.nombres+" "+option.ape_pat+" "+option.ape_mat}
+          getOptionLabel={(option) =>option.nombres}
+          onChange={(e, value)=>{setPaciente(value.url)}}
           style={{ width: 400 }}
           renderInput={(params) => <TextField {...params} label="Paciente" variant="outlined" />}
         />
@@ -133,6 +180,7 @@ const ListarIndex =()=> {
           id="tipo_examen"
           options={listaTipoExamen}
           getOptionLabel={(option) => option.title}
+          onChange={(e, value)=>{setTipoexamen(value.title)}}
           style={{ width: 400 }}
           renderInput={(params) => <TextField {...params} label="Tipo de Examen" variant="outlined" />}
         />
@@ -153,6 +201,7 @@ const ListarIndex =()=> {
           variant="contained"
           color="primary"
           size="large"
+          onClick={enviar}
           className={classes.button}
           startIcon={<SaveIcon />}
           >
@@ -161,7 +210,7 @@ const ListarIndex =()=> {
         <div>
           <ToastContainer></ToastContainer>
         </div>
-        <div className="container"> 
+        {/*<div className="container"> 
           <div>
           { resul.map((resul, i) =>
           <li key={i}>Nombre: {resul.nombres} {resul.ape_pat} {resul.ape_mat}</li>
@@ -172,7 +221,7 @@ const ListarIndex =()=> {
           <li key={i}>{resul.nombres}</li>
           )}
           </div>
-        </div>
+        </div>*/}
       </ul>
     </>
     )
