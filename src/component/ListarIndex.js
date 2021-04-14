@@ -22,9 +22,11 @@ const ListarIndex =()=> {
     const classes = useStyles();
 
     const [persons, setPersons] = useState([]);
-    const [dato, setDato] = useState('');
-    const [paciente, setPaciente] = useState([])
-    const [tipoexamen, setTipoexamen]= useState([])
+    //const [dato, setDato] = useState('');
+    const [paciente, setPaciente] = useState("");
+    const [tipoexamen, setTipoexamen]= useState([]);
+    //const [valuePaciente, setValuePaciente]= useState(null);
+    //const [inputValuePaciente, setInputValuePaciente]= useState("");
     //const [resul, setResul] = useState([]);
     //const [tiempo, setTiempo] = useState(true);
 
@@ -47,7 +49,7 @@ const ListarIndex =()=> {
             //console.log(res.data)
             //const persons = res.data;
             setPersons(res.data);
-            toast('se encontro pacientes')
+            //toast('se encontro pacientes')
           }
         )
         .catch(
@@ -140,7 +142,8 @@ const ListarIndex =()=> {
         )
         .then(
           (res)=>{
-            toast("datos ingresados exitosamente")
+            toast.success("datos ingresados exitosamente")
+            //window.location.reload(false)
           }
         )
         .catch(
@@ -166,13 +169,12 @@ const ListarIndex =()=> {
 
     return (
     <>
-      <h1>{dato}</h1>
       <ul>
         <Autocomplete
           id="paciente"
           options={persons}
-          getOptionLabel={(option) =>option.nombres}
-          onChange={(e, value)=>{setPaciente(value.url)}}
+          getOptionLabel={(option) =>option.nombres+" "+option.ape_pat+" "+option.ape_mat}
+          onChange={(e, value)=>{if(value!=null){setPaciente(value.url)}else{setPaciente(value)}}}
           style={{ width: 400 }}
           renderInput={(params) => <TextField {...params} label="Paciente" variant="outlined" />}
         />
@@ -180,7 +182,7 @@ const ListarIndex =()=> {
           id="tipo_examen"
           options={listaTipoExamen}
           getOptionLabel={(option) => option.title}
-          onChange={(e, value)=>{setTipoexamen(value.title)}}
+          onChange={(e, value)=>{if(value!=null){setTipoexamen(value.title)}else{setTipoexamen(value)}}}
           style={{ width: 400 }}
           renderInput={(params) => <TextField {...params} label="Tipo de Examen" variant="outlined" />}
         />
@@ -193,9 +195,9 @@ const ListarIndex =()=> {
           onChange={(e)=>filtro(e)}
           >
           </input>
-          { persons.map((person, i) =>
+          {/*{ persons.map((person, i) =>
           <li key={i}>{person.nombres}</li>
-          )}
+          )}*/}
         </div>
         <Button
           variant="contained"
