@@ -29,6 +29,8 @@ const ListarIndex =()=> {
     //const [inputValuePaciente, setInputValuePaciente]= useState("");
     //const [resul, setResul] = useState([]);
     //const [tiempo, setTiempo] = useState(true);
+    const [desBoton, setDesBoton] = useState(true)
+    //const [dat, setDat] = useState([])
 
     useEffect(()=>{
     axios.post('api/token/',{
@@ -121,8 +123,9 @@ const ListarIndex =()=> {
 
     const enviar= async ()=>{
       let examendatos = new FormData();
-      examendatos.append('archivo_exam', dat[0]);
+      
       examendatos.append('paciente', paciente);
+      examendatos.append('archivo_exam', dat[0]);
       examendatos.append('estado_lectura', '0');
       examendatos.append('tipo_exam', tipoexamen);
 
@@ -160,23 +163,36 @@ const ListarIndex =()=> {
     
     }
     
+    const validar=()=>{
+       alert(dat+paciente)
+       if(paciente!==""&tipoexamen!==""&dat!==undefined){
+        setDesBoton(false)
+       }
+    }
     
-    const listaTipoExamen = [
+      const listaTipoExamen = [
       { title: 'microbiologia', cod: 1 },
+      { title: 'urocultivo', cod: 2 },
     ];
       
     
 
     return (
     <>
-      <ul>
-        <div className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2 py-2">
+      <div>
+      <div>
+      <label 
+      style={{color: '#5C59A4',marginRight: 10, borderWidth: 12 }}
+      >Igresar Resultados de Laboratorio  
+      </label>
+      </div>
+      <div className="autocomplete">
         <Autocomplete
           id="paciente"
           options={persons}
           getOptionLabel={(option) =>option.nombres+" "+option.ape_pat+" "+option.ape_mat}
-          onChange={(e, value)=>{if(value!=null){setPaciente(value.url)}else{setPaciente(value)}}}
-          style={{ width: 400, backgroundColor: '#ffffff', borderRadius: 5}}
+          onChange={(e, value)=>{if(value!=null){setPaciente(value.url);validar()}else{setPaciente(value);setDesBoton(true)}}}
+          style={{ width: 440, backgroundColor: '#ffffff', borderRadius: 5}}
           renderInput={(params) => <TextField {...params} label="Paciente" variant="outlined" />}
         />
         </div>
@@ -185,8 +201,8 @@ const ListarIndex =()=> {
           id="tipo_examen"
           options={listaTipoExamen}
           getOptionLabel={(option) => option.title}
-          onChange={(e, value)=>{if(value!=null){setTipoexamen(value.title)}else{setTipoexamen(value)}}}
-          style={{ width: 400, backgroundColor: '#ffffff', borderRadius: 5}}
+          onChange={(e, value)=>{if(value!=null){setTipoexamen(value.title);validar()}else{setTipoexamen(value);setDesBoton(true)}}}
+          style={{ width: 440, backgroundColor: '#ffffff', borderRadius: 5}}
           renderInput={(params) => <TextField {...params} label="Tipo de Examen" variant="outlined" />}
         />
         </div>
@@ -196,7 +212,7 @@ const ListarIndex =()=> {
           type="file"
           autoComplete="off"
           placeholder= "paciente"
-          onChange={(e)=>filtro(e)}
+          onChange={(e)=>{filtro(e);validar()}}
           style={{height: 25, width: 400, backgroundColor: '#ffffff', borderRadius: 5, color: 'black'}}
           >
           </input>
@@ -212,6 +228,7 @@ const ListarIndex =()=> {
           onClick={enviar}
           className={classes.button}
           startIcon={<SaveIcon />}
+          disabled={desBoton}
           >
         Guardar
         </Button>
@@ -231,7 +248,7 @@ const ListarIndex =()=> {
           )}
           </div>
         </div>*/}
-      </ul>
+      </div>
     </>
     )
 }
