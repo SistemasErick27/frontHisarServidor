@@ -1,15 +1,9 @@
-.container {
-    border-width: 20px;
-    border-color: chartreuse;
-    display: flex;
-    border-radius: 10px;
-    background-color: brown;
-    flex-direction: row;
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-  
 .containerFirts {
     display: flex;
     flex-direction: column;
+}
+
+.autocomplete{
+    margin-bottom: 20px;
+    margin-top: 20px;
 }

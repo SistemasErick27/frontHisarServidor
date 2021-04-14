@@ -32,7 +32,7 @@ const ListarIndex =()=> {
 
     useEffect(()=>{
     axios.post('api/token/',{
-        "username":'Fulcrum',
+        "username":'cnsr',
         "password":'123456'
       })
       .then(
@@ -71,7 +71,7 @@ const ListarIndex =()=> {
     
     //useEffect(()=>{
       //axios.post('api/token/',{
-        //  "username":'Fulcrum',
+        //  "username":'cnsr',
           //"password":'123456'
         //})
         //.then(
@@ -127,7 +127,7 @@ const ListarIndex =()=> {
       examendatos.append('tipo_exam', tipoexamen);
 
       await axios.post('api/token/',{
-        "username":'Fulcrum',
+        "username":'cnsr',
         "password":'123456'
       })
       .then(
@@ -170,22 +170,26 @@ const ListarIndex =()=> {
     return (
     <>
       <ul>
+        <div className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2 py-2">
         <Autocomplete
           id="paciente"
           options={persons}
           getOptionLabel={(option) =>option.nombres+" "+option.ape_pat+" "+option.ape_mat}
           onChange={(e, value)=>{if(value!=null){setPaciente(value.url)}else{setPaciente(value)}}}
-          style={{ width: 400 }}
+          style={{ width: 400, backgroundColor: '#ffffff', borderRadius: 5}}
           renderInput={(params) => <TextField {...params} label="Paciente" variant="outlined" />}
         />
+        </div>
+        <div className="autocomplete">
         <Autocomplete
           id="tipo_examen"
           options={listaTipoExamen}
           getOptionLabel={(option) => option.title}
           onChange={(e, value)=>{if(value!=null){setTipoexamen(value.title)}else{setTipoexamen(value)}}}
-          style={{ width: 400 }}
+          style={{ width: 400, backgroundColor: '#ffffff', borderRadius: 5}}
           renderInput={(params) => <TextField {...params} label="Tipo de Examen" variant="outlined" />}
         />
+        </div>
         <div className="containerFirts">
           <input
           name="archivo_examen" 
@@ -193,12 +197,14 @@ const ListarIndex =()=> {
           autoComplete="off"
           placeholder= "paciente"
           onChange={(e)=>filtro(e)}
+          style={{height: 25, width: 400, backgroundColor: '#ffffff', borderRadius: 5, color: 'black'}}
           >
           </input>
           {/*{ persons.map((person, i) =>
           <li key={i}>{person.nombres}</li>
           )}*/}
         </div>
+        <div className="autocomplete">
         <Button
           variant="contained"
           color="primary"
@@ -209,6 +215,7 @@ const ListarIndex =()=> {
           >
         Guardar
         </Button>
+        </div>
         <div>
           <ToastContainer></ToastContainer>
         </div>

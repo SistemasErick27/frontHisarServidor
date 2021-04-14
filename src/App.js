@@ -1,11 +1,11 @@
 import './App.css';
-import ListarIndex from './component/ListarIndex'
+import ListIndex from './component/ListarIndex'
 
 function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <ListarIndex></ListarIndex>
+        <ListIndex></ListIndex>
       </header>
     </div>
   );
