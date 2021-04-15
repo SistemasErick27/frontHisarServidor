@@ -23,14 +23,14 @@ const ListarIndex =()=> {
 
     const [persons, setPersons] = useState([]);
     //const [dato, setDato] = useState('');
-    const [paciente, setPaciente] = useState("");
-    const [tipoexamen, setTipoexamen]= useState([]);
+    const [paciente, setPaciente] = useState(null);
+    const [tipoexamen, setTipoexamen]= useState(null);
     //const [valuePaciente, setValuePaciente]= useState(null);
     //const [inputValuePaciente, setInputValuePaciente]= useState("");
     //const [resul, setResul] = useState([]);
     //const [tiempo, setTiempo] = useState(true);
     const [desBoton, setDesBoton] = useState(true)
-    //const [dat, setDat] = useState([])
+    const [dat, setDat] = useState([])
 
     useEffect(()=>{
     axios.post('api/token/',{
@@ -113,9 +113,9 @@ const ListarIndex =()=> {
 
     //setTimeout(notificaciones,4000)
 
-    let dat
+    //let dat
     const filtro= (e)=>{
-      dat = e.target.files    
+      setDat(e.target.files)
       //console.log(e.target.files+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"+dat[0])
         //setResul(persons.filter(e => {return(e.nombres.indexOf(dato)>-1)}))
         
@@ -124,8 +124,9 @@ const ListarIndex =()=> {
     const enviar= async ()=>{
       let examendatos = new FormData();
       
-      examendatos.append('paciente', paciente);
+      if(dat[0]!=null){ 
       examendatos.append('archivo_exam', dat[0]);
+      examendatos.append('paciente', paciente);
       examendatos.append('estado_lectura', '0');
       examendatos.append('tipo_exam', tipoexamen);
 
@@ -144,9 +145,9 @@ const ListarIndex =()=> {
         }
         )
         .then(
-          (res)=>{
-            toast.success("datos ingresados exitosamente")
-            //window.location.reload(false)
+            (res)=> {
+            toast.success("datos ingresados exitosamente", {autoCLose: 2000})
+            setTimeout(()=> {window.location.reload(true)}, 2000)
           }
         )
         .catch(
@@ -160,17 +161,22 @@ const ListarIndex =()=> {
         (response)=>{
           response===404 ? console.log('lo sientimos no tenemos servicios') :console.log('Error2:' ,response)
         })
-    
+      }else{
+        toast.error("¡Ingrese un resultado escaneado!", {
+          position: toast.POSITION.TOP_CENTER
+        });
+      }
+        
     }
     
     const validar=()=>{
-       alert(dat+paciente)
-       if(paciente!==""&tipoexamen!==""&dat!==undefined){
+       //alert(paciente+tipoexamen+dat)
+       if(paciente!==null&tipoexamen!==null){
         setDesBoton(false)
        }
     }
     
-      const listaTipoExamen = [
+    const listaTipoExamen = [
       { title: 'microbiologia', cod: 1 },
       { title: 'urocultivo', cod: 2 },
     ];
